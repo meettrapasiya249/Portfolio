@@ -1,0 +1,153 @@
+ 
+ .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    background-color: transparent;
+  }
+
+  .header.scrolled {
+    background-color: #112240;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .light .header.scrolled {
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #64ffda;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .light .logo a {
+    color: #0077b6;
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    color: #ccd6f6;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  .light .nav-link {
+    color: #333;
+  }
+
+  .nav-link:hover {
+    color: #64ffda;
+  }
+
+  .light .nav-link:hover {
+    color: #0077b6;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #64ffda;
+    transition: width 0.3s ease;
+  }
+
+  .light .nav-link::after {
+    background-color: #0077b6;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .theme-toggle {
+    background: none;
+    border: none;
+    color: #64ffda;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .light .theme-toggle {
+    color: #0077b6;
+  }
+
+  .theme-toggle:hover {
+    transform: rotate(180deg);
+  }
+
+  .hamburger {
+    display: none;
+    font-size: 1.5rem;
+    color: #64ffda;
+    cursor: pointer;
+  }
+
+  .light .hamburger {
+    color: #008dd8;
+  }
+
+  @media (max-width: 768px) {
+    .hamburger {
+      display: block;
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 80px;
+      left: -100%;
+      width: 100%;
+      height: calc(100vh - 80px);
+      background-color: #112240;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: left 0.3s ease;
+      gap: 2rem;
+    }
+
+    .light .nav-menu {
+      background-color: #fff;
+    }
+
+    .nav-menu.active {
+      left: 0;
+    }
+
+    .nav-link {
+      font-size: 1.2rem;
+    }
+  }
+ 
